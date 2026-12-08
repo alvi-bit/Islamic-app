@@ -7,10 +7,10 @@
     <style>
         :root {
             --bg-color: #0d0f1a;
-            --glass-bg: rgba(255, 255, 255, 0.07);
-            --glass-border: rgba(255, 255, 255, 0.18);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
             --text-color: #ffffff;
-            --accent-pink: #ff2a8d;
+            --accent-pink: #d946ef;
         }
         body {
             background-color: var(--bg-color);
@@ -24,46 +24,54 @@
         }
         .header {
             text-align: center;
-            padding: 20px;
+            padding: 15px;
             background: var(--glass-bg);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--glass-border);
         }
-        .container {
-            flex: 1;
+        .tab-content {
+            display: none;
             padding: 20px;
+            flex: 1;
             max-width: 600px;
             margin: 0 auto;
             width: 100%;
             box-sizing: border-box;
         }
+        .tab-content.active {
+            display: block;
+        }
         .card {
             background: var(--glass-bg);
             backdrop-filter: blur(15px);
             border: 1px solid var(--glass-border);
-            border-radius: 20px;
+            border-radius: 16px;
             padding: 20px;
             margin-bottom: 20px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
         }
         h2 {
             color: var(--accent-pink);
             margin-top: 0;
+            font-size: 1.5rem;
         }
         .nav-bar {
-            background: var(--glass-bg);
-            backdrop-filter: blur(15px);
+            background: rgba(13, 15, 26, 0.8);
+            backdrop-filter: blur(20px);
             border-top: 1px solid var(--glass-border);
             display: flex;
             justify-content: space-around;
-            padding: 15px 0;
+            padding: 12px 0;
             position: sticky;
             bottom: 0;
+            z-index: 1000;
         }
         .nav-item {
             cursor: pointer;
-            color: #aaa;
-            font-weight: bold;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
         }
         .nav-item.active {
             color: var(--accent-pink);
@@ -77,25 +85,61 @@
     <p>আপনার আধ্যাত্মিক সঙ্গী</p>
 </div>
 
-<div class="container">
+<!-- হোম সেকশন -->
+<div id="home" class="tab-content active">
     <div class="card">
         <h2>আজকের সময়সূচী</h2>
         <p>ফজর: ভোর ৪:১৫</p>
         <p>যোহর: দুপুর ১২:১৫</p>
     </div>
-    
     <div class="card">
         <h2>ডেইলি আমল</h2>
         <p>তাসবিহ কাউন্টার: ৭১/১০০</p>
     </div>
 </div>
 
-<div class="nav-bar">
-    <div class="nav-item active">হোম</div>
-    <div class="nav-item">নামাজ</div>
-    <div class="nav-item">কুরআন</div>
-    <div class="nav-item">প্রোফাইল</div>
+<!-- নামাজ সেকশন -->
+<div id="namaz" class="tab-content">
+    <div class="card">
+        <h2>নামাজ ও ট্র্যাকার</h2>
+        <p>ওয়াক্তের তালিকা এবং শরীরচর্চা লগ এখানে থাকবে।</p>
+    </div>
 </div>
+
+<!-- কুরআন সেকশন -->
+<div id="quran" class="tab-content">
+    <div class="card">
+        <h2>কুরআনুল কারীম</h2>
+        <p>কুরআন রিড, লিসেন এবং আল্লাহর ৯৯ নাম।</p>
+    </div>
+</div>
+
+<!-- প্রোফাইল সেকশন -->
+<div id="profile" class="tab-content">
+    <div class="card">
+        <h2>ব্যবহারকারী প্রোফাইল</h2>
+        <p>আসক্তি মুক্তি ট্র্যাকার ও সাপ্তাহিক সামারি।</p>
+    </div>
+</div>
+
+<div class="nav-bar">
+    <div class="nav-item active" onclick="switchTab('home')">হোম</div>
+    <div class="nav-item" onclick="switchTab('nav-item" onclick="switchTab('quran')">কুরআন</div>
+    <div class="nav-item" onclick="switchTab('profile')">প্রোফাইল</div>
+</div>
+
+<script>
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+</script>
 
 </body>
 </html>
